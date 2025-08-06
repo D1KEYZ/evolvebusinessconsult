@@ -13,10 +13,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const links = document.querySelectorAll('a.nav-link');
   links.forEach(link => {
     link.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+      const href = this.getAttribute('href');
+
+      // Only smooth scroll if it's an anchor link (e.g., #about)
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
       }
     });
   });
@@ -25,11 +30,18 @@ document.addEventListener('DOMContentLoaded', function () {
 // 🔹 Reveal Sidebar on Scroll
 window.addEventListener('scroll', function () {
   const sidebar = document.querySelector('.social-sidebar');
+  if (!sidebar) return;
+
+  console.log('ScrollY:', window.scrollY); // ✅ Add your log here
+
   if (window.scrollY > 100) {
-    sidebar.classList.remove('hidden');
-    sidebar.classList.add('show');
+    sidebar.style.display = 'flex';
+    sidebar.style.opacity = '1';
+    sidebar.style.transform = 'translateX(0)';
   } else {
-    sidebar.classList.remove('show');
-    sidebar.classList.add('hidden');
+    sidebar.style.display = 'none';
+    sidebar.style.opacity = '0';
+    sidebar.style.transform = 'translateX(-100%)';
   }
 });
+
